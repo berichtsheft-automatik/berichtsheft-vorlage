@@ -1,0 +1,36 @@
+name: Zeiten aus dem Heft lesen
+on:
+  workflow_dispatch:
+    inputs:
+      kennung:
+        description: "Kennung von der Einrichtungs-Seite"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: berichtsheft
+jobs:
+  lesen:
+    if: github.repository != 'nebelskilouis-png/berichtsheft-vorlage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3 holidays==0.60
+      - run: python berichtsheft.py --vorschlag
+        env:
+          AZUBI_USER: ${{ secrets.AZUBI_USER }}
+          AZUBI_PASS: ${{ secrets.AZUBI_PASS }}
+          KENNUNG: ${{ inputs.kennung }}
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "berichtsheft-automatik"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vorschlag.json
+          git commit -m "Zeiten aus dem Heft gelesen" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
