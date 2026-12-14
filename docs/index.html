@@ -104,7 +104,11 @@
 <script src="lib/blake2b.js"></script>
 <script>
 "use strict";
-const VORLAGE = { owner: "nebelskilouis-png", repo: "berichtsheft-vorlage" };
+const VORLAGE = (() => {
+  const h = location.hostname, teil = location.pathname.split("/").filter(Boolean)[0];
+  if (h.endsWith(".github.io") && teil) return { owner: h.slice(0, -".github.io".length), repo: teil };
+  return { owner: "nebelskilouis-png", repo: "berichtsheft-vorlage" };
+})();
 const REPO_NAMEN = ["berichtsheft", "berichtsheft-automatik"];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"];
 const LAENDER = [["BW","Baden-Württemberg"],["BY","Bayern"],["BE","Berlin"],["BB","Brandenburg"],["HB","Bremen"],
