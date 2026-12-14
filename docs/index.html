@@ -97,7 +97,7 @@
 <main>
   <div id="schritte"></div>
   <div id="inhalt"></div>
-  <footer>Deine Passwörter gehen nur an dein eigenes GitHub-Konto. Niemand sonst sieht sie.<br>Kein Angebot von Azubiheft.</footer>
+  <footer>Passwörter werden nur im eigenen GitHub-Konto gespeichert, verschlüsselt.<br>Kein Angebot von Azubiheft.</footer>
 </main>
 
 <script src="lib/nacl-fast.min.js"></script>
@@ -202,23 +202,23 @@ function start() {
   if (Z.token) return pruefeSchluessel();
   merke("start");
   zeige(`<div class="karte">
-    <h2>Deine Zeiten stehen jeden Morgen schon drin</h2>
-    <p>Die Automatik trägt jeden Werktag deine Stunden ins Azubiheft ein. Du schreibst nur noch, was du gemacht hast.</p>
+    <h2>Arbeitszeiten automatisch im Azubiheft</h2>
+    <p>Jeden Werktag werden die Stunden automatisch eingetragen. Übrig bleibt nur der Text, was gemacht wurde.</p>
     <div class="vorschau" aria-label="Beispiel">
       <div class="vk">Dienstag</div>
       <div class="vz"><span><span class="art">Betrieb</span> <span class="o">O</span></span><span class="std">03:10</span></div>
       <div class="vz"><span><span class="art">Schule</span> <span class="o">O</span></span><span class="std">03:15</span></div>
       <div class="vz"><span><span class="art">Betrieb</span> <span class="o">O</span></span><span class="std">01:15</span></div>
     </div>
-    <p class="leise">Das „O“ ersetzt du durch deinen Text. Läuft auch, wenn dein Handy aus ist. Zum Ausbilder schickst du weiter selbst.</p>
-    <h3>Das brauchst du</h3>
+    <p class="leise">Das „O“ wird später durch den eigenen Text ersetzt. Läuft auch bei ausgeschaltetem Handy. Das Senden an den Ausbilder bleibt Handarbeit.</p>
+    <h3>Benötigt</h3>
     <ol class="anleitung">
-      <li>Deine E-Mail und dein Passwort von <strong>Azubiheft</strong></li>
-      <li>Ein kostenloses Konto bei <strong>GitHub</strong>. Hast du keins, zeige ich dir, wie es geht.</li>
+      <li>E-Mail und Passwort von <strong>Azubiheft</strong></li>
+      <li>Ein kostenloses Konto bei <strong>GitHub</strong>. Wie man eins anlegt, wird im nächsten Schritt erklärt.</li>
       <li>Etwa 10 Minuten</li>
     </ol>
     <button id="los">Los geht’s</button>
-    <button class="zweit" id="schon">Ich habe das schon eingerichtet und will etwas ändern</button>
+    <button class="zweit" id="schon">Einstellungen ändern</button>
   </div>`, 0);
   $("#los").onclick = kontoFrage;
   $("#schon").onclick = schluessel;
@@ -227,28 +227,28 @@ function start() {
 /* ---------- 2. GitHub-Konto ---------- */
 function kontoFrage() {
   merke("konto");
-  zeige(`<div class="karte"><h2>Hast du schon ein GitHub-Konto?</h2>
-    <p class="leise">GitHub ist ein kostenloser Dienst. Dort läuft deine Automatik, in deinem eigenen Konto.</p>
-    <button id="ja">Ja, habe ich</button>
-    <button class="zweit" id="nein">Nein, noch nicht</button></div>`, 1);
+  zeige(`<div class="karte"><h2>GitHub-Konto vorhanden?</h2>
+    <p class="leise">GitHub ist ein kostenloser Dienst. Dort läuft die Automatik, im eigenen Konto.</p>
+    <button id="ja">Ja</button>
+    <button class="zweit" id="nein">Nein, neues Konto anlegen</button></div>`, 1);
   $("#ja").onclick = schluessel;
   $("#nein").onclick = kontoAnlegen;
 }
 function kontoAnlegen() {
   merke("anlegen");
   zeige(`<div class="karte"><h2>GitHub-Konto anlegen</h2>
-    <p>Tippe unten auf den Knopf. GitHub öffnet sich in einem neuen Tab. Dort:</p>
+    <p>Der Knopf unten öffnet GitHub in einem neuen Tab. Dort:</p>
     <ol class="anleitung">
-      <li>Deine <strong>E-Mail</strong> eingeben</li>
-      <li>Ein <strong>Passwort</strong> ausdenken und gut merken (nicht dein Azubiheft-Passwort)</li>
+      <li><strong>E-Mail</strong> eingeben</li>
+      <li>Ein <strong>Passwort</strong> ausdenken und gut merken (nicht das Azubiheft-Passwort)</li>
       <li>Einen <strong>Benutzernamen</strong> ausdenken, z. B. <em>max-mustermann-24</em></li>
-      <li>Das <strong>Rätsel</strong> lösen, damit GitHub weiß, dass du ein Mensch bist</li>
-      <li>In deinen E-Mails den <strong>Code von GitHub</strong> suchen und eingeben</li>
-      <li>Fragt GitHub dich danach noch Sachen (z. B. „How many team members“), einfach <strong>überspringen</strong> oder irgendwas wählen</li>
+      <li>Das <strong>Rätsel</strong> lösen, als Bestätigung, dass hier ein Mensch ist</li>
+      <li>Den <strong>Code von GitHub</strong> aus dem E-Mail-Postfach eingeben</li>
+      <li>Weitere Fragen (z. B. „How many team members“) <strong>überspringen</strong> oder beliebig beantworten</li>
     </ol>
     <a class="knopf" href="https://github.com/signup" target="_blank" rel="noopener">GitHub-Konto anlegen</a>
-    <p class="meldung info">Wenn du bei GitHub eingeloggt bist, komm zu diesem Tab zurück und tippe auf „Fertig“.</p>
-    <button class="zweit" id="fertig">Fertig, mein Konto ist da</button></div>`, 1);
+    <p class="meldung info">Nach dem Einloggen bei GitHub zu diesem Tab zurückkehren und „Fertig“ antippen.</p>
+    <button class="zweit" id="fertig">Fertig</button></div>`, 1);
   $("#fertig").onclick = schluessel;
 }
 
@@ -265,17 +265,16 @@ function schluessel(meldung) {
   if (typeof meldung !== "string") meldung = "";
   merke("schluessel");
   zeige(`<div class="karte"><h2>Schlüssel von GitHub holen</h2>
-    <p>Damit diese Seite in deinem GitHub-Konto alles einrichten kann, brauchst du einen Schlüssel.
-       Ich habe schon alles vorausgefüllt.</p>
+    <p>Mit dem Schlüssel richtet diese Seite alles im GitHub-Konto ein. Die Einstellungen dafür sind schon vorausgefüllt.</p>
     <ol class="anleitung">
-      <li>Tippe auf den grünen Knopf. GitHub öffnet sich in einem neuen Tab. Musst du dich einloggen, mach das.</li>
-      <li>Suche <strong>„Repository access“</strong> und tippe dort auf <span class="wichtig">All repositories</span>.
-          <br><span class="leise">Das ist das Wichtigste. Sonst klappt es nicht.</span></li>
+      <li>Den Knopf „Schlüssel bei GitHub holen“ antippen. GitHub öffnet sich in einem neuen Tab. Falls nötig, einloggen.</li>
+      <li>Bei <strong>„Repository access“</strong> die Option <span class="wichtig">All repositories</span> wählen.
+          <br><span class="leise">Wichtigster Schritt. Ohne ihn klappt die Einrichtung nicht.</span></li>
       <li>Sonst nichts ändern. Ganz nach unten scrollen und auf <span class="knopfbild">Generate token</span> tippen.</li>
       <li>Kommt ein Fenster, dort nochmal auf <span class="knopfbild">Generate token</span> tippen.</li>
-      <li>Jetzt siehst du einen langen Text, der mit <strong>github_pat_</strong> anfängt. Tippe auf das
-          <strong>Kopier-Symbol</strong> daneben (zwei kleine Kästchen).</li>
-      <li>Komm zu diesem Tab zurück und füge ihn unten ein.</li>
+      <li>Es erscheint ein langer Text, der mit <strong>github_pat_</strong> anfängt. Das
+          <strong>Kopier-Symbol</strong> daneben antippen (zwei kleine Kästchen).</li>
+      <li>Zu diesem Tab zurückkehren und den Schlüssel unten einfügen.</li>
     </ol>
     <a class="knopf" href="${esc(tokenLink())}" target="_blank" rel="noopener">Schlüssel bei GitHub holen</a>
     <label for="tok">Schlüssel hier einfügen</label>
@@ -283,42 +282,42 @@ function schluessel(meldung) {
     <button class="zweit klein" id="einf" style="margin-top:8px">Aus Zwischenablage einfügen</button>
     <div id="tokmeld">${meldung ? `<div class="meldung fehler">${meldung}</div>` : ""}</div>
     <button id="weiter">Weiter</button>
-    <p class="leise" style="margin-top:12px">Der Schlüssel läuft nach 7 Tagen von selbst ab. Deine Automatik läuft trotzdem weiter.
-      Willst du später etwas ändern, holst du dir hier einfach einen neuen.</p></div>`, 2);
+    <p class="leise" style="margin-top:12px">Der Schlüssel läuft nach 7 Tagen von selbst ab. Die Automatik läuft trotzdem weiter.
+      Für spätere Änderungen wird hier einfach ein neuer geholt.</p></div>`, 2);
   $("#einf").onclick = async () => {
     try { $("#tok").value = (await navigator.clipboard.readText()).trim(); }
-    catch (e) { $("#tokmeld").innerHTML = `<div class="meldung info">Ging nicht automatisch. Tippe lange in das Feld und wähle „Einsetzen“.</div>`; }
+    catch (e) { $("#tokmeld").innerHTML = `<div class="meldung info">Automatisches Einfügen nicht möglich. Lange in das Feld tippen und „Einsetzen“ wählen.</div>`; }
   };
   $("#weiter").onclick = () => {
     const t = $("#tok").value.replace(/\s+/g, "");
-    if (!t) { $("#tokmeld").innerHTML = `<div class="meldung fehler">Das Feld ist noch leer. Füge den Schlüssel ein.</div>`; return; }
+    if (!t) { $("#tokmeld").innerHTML = `<div class="meldung fehler">Das Feld ist noch leer.</div>`; return; }
     if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)) {
       $("#tokmeld").innerHTML = `<div class="meldung fehler">Das sieht nicht wie ein Schlüssel aus. Er muss mit <strong>github_pat_</strong> anfangen.
-        Kopiere ihn nochmal mit dem Kopier-Symbol.</div>`; return;
+        Bitte erneut mit dem Kopier-Symbol kopieren.</div>`; return;
     }
     speichereToken(t);
     pruefeSchluessel();
   };
 }
 async function pruefeSchluessel() {
-  laden("Ich prüfe deinen Schlüssel …");
+  laden("Schlüssel wird geprüft …");
   try {
     const u = await gh("/user");
     Z.login = u.login;
   } catch (e) {
     speichereToken(""); sessionStorage.removeItem("token");
-    if (e.status === 401) return schluessel("Der Schlüssel funktioniert nicht. Vielleicht wurde er nicht ganz kopiert oder ist abgelaufen. Hol dir bitte einen neuen.");
-    return fehlerKarte("Keine Verbindung", "GitHub ist gerade nicht erreichbar. Hast du Internet?", "Nochmal versuchen", pruefeSchluessel);
+    if (e.status === 401) return schluessel("Der Schlüssel funktioniert nicht. Vielleicht wurde er nicht ganz kopiert oder ist abgelaufen. Bitte einen neuen holen.");
+    return fehlerKarte("Keine Verbindung", "GitHub ist gerade nicht erreichbar. Internetverbindung prüfen.", "Nochmal versuchen", pruefeSchluessel);
   }
   try { await findeRepo(); }
-  catch (e) { console.error(e); fehlerKarte("Da ging etwas schief", `GitHub hat einen Fehler gemeldet (${esc(e.status || "")}). Probier es nochmal.`, "Nochmal versuchen", pruefeSchluessel); }
+  catch (e) { console.error(e); fehlerKarte("Da ging etwas schief", `GitHub hat einen Fehler gemeldet (${esc(e.status || "")}). Bitte erneut versuchen.`, "Nochmal versuchen", pruefeSchluessel); }
 }
-const ALLE_REPOS_FEHLT = `Dein Schlüssel darf nicht genug. Meistens wurde bei <strong>„Repository access“</strong> nicht
-  <span class="wichtig">All repositories</span> gewählt. Hol dir bitte einen neuen Schlüssel und achte genau auf Schritt 2.`;
+const ALLE_REPOS_FEHLT = `Der Schlüssel hat zu wenig Rechte. Meistens wurde bei <strong>„Repository access“</strong> nicht
+  <span class="wichtig">All repositories</span> gewählt. Bitte einen neuen Schlüssel holen und dabei genau auf Schritt 2 achten.`;
 
 /* ---------- 4. Repo finden oder anlegen ---------- */
 async function findeRepo() {
-  laden("Ich schaue in deinem GitHub-Konto nach …");
+  laden("GitHub-Konto wird geprüft …");
   for (const name of REPO_NAMEN) {
     let repo;
     try { repo = await gh(`/repos/${Z.login}/${name}`); }
@@ -334,10 +333,10 @@ async function findeRepo() {
     Z.modus = "neu";
     return azubiLogin();
   }
-  return fehlerKarte("Name schon vergeben", "In deinem GitHub-Konto gibt es schon Projekte mit den Namen „berichtsheft“ und „berichtsheft-automatik“. Benenne eins davon um und versuche es nochmal.");
+  return fehlerKarte("Name schon vergeben", "Im GitHub-Konto gibt es schon Projekte mit den Namen „berichtsheft“ und „berichtsheft-automatik“. Eins davon umbenennen und erneut versuchen.");
 }
 async function neuesRepo() {
-  laden("Ich richte deine Automatik in deinem GitHub-Konto ein …", "Das dauert ein paar Sekunden.");
+  laden("Automatik wird im GitHub-Konto eingerichtet …", "Das dauert ein paar Sekunden.");
   try {
     await gh(`/repos/${VORLAGE.owner}/${VORLAGE.repo}/generate`, { method: "POST",
       body: { owner: Z.login, name: Z.repo, private: true, include_all_branches: false,
@@ -357,9 +356,9 @@ async function neuesRepo() {
 function azubiLogin(meldung) {
   if (typeof meldung !== "string") meldung = "";
   merke("azubi");
-  zeige(`<div class="karte"><h2>${Z.modus === "neu" ? "Dein Azubiheft-Login" : "Azubiheft-Login ändern"}</h2>
-    <p>Damit die Automatik für dich eintragen kann. Er wird verschlüsselt und nur in deinem GitHub-Konto gespeichert.
-       Danach kann ihn niemand mehr lesen, auch du nicht.</p>
+  zeige(`<div class="karte"><h2>${Z.modus === "neu" ? "Azubiheft-Login" : "Azubiheft-Login ändern"}</h2>
+    <p>Wird zum Eintragen gebraucht. Er wird verschlüsselt und nur im eigenen GitHub-Konto gespeichert.
+       Danach kann ihn niemand mehr auslesen.</p>
     <label for="mail">E-Mail bei Azubiheft</label>
     <input id="mail" type="email" autocomplete="username" autocapitalize="off" inputmode="email">
     <label for="pw">Passwort bei Azubiheft</label>
@@ -368,19 +367,19 @@ function azubiLogin(meldung) {
     <div id="azmeld">${meldung ? `<div class="meldung fehler">${meldung}</div>` : ""}</div>
     <button id="weiter">Prüfen und Zeiten lesen</button>
     ${Z.modus === "aendern" ? `<button class="zweit" id="zurueck">Zurück</button>` : ""}
-    <p class="leise" style="margin-top:14px">Du meldest dich bei Azubiheft nur mit dem <strong>Microsoft-Knopf</strong> an?
-      Dann geht es leider nicht. Frag deinen Ausbilder nach einem normalen Passwort.</p></div>`, 3);
+    <p class="leise" style="margin-top:14px">Nicht möglich bei Anmeldung nur über den <strong>Microsoft-Knopf</strong>.
+      In dem Fall beim Ausbilder nach einem normalen Passwort fragen.</p></div>`, 3);
   $("#zeigpw").onclick = () => { const p = $("#pw"); p.type = p.type === "password" ? "text" : "password"; $("#zeigpw").textContent = p.type === "password" ? "zeigen" : "verbergen"; };
   if ($("#zurueck")) $("#zurueck").onclick = uebersicht;
   $("#weiter").onclick = async () => {
     const mail = $("#mail").value.trim(), pw = $("#pw").value;
-    if (!mail || !mail.includes("@")) { $("#azmeld").innerHTML = `<div class="meldung fehler">Bitte deine E-Mail eingeben.</div>`; return; }
-    if (!pw) { $("#azmeld").innerHTML = `<div class="meldung fehler">Bitte dein Passwort eingeben.</div>`; return; }
-    laden("Ich speichere deinen Login verschlüsselt …");
+    if (!mail || !mail.includes("@")) { $("#azmeld").innerHTML = `<div class="meldung fehler">Bitte E-Mail eingeben.</div>`; return; }
+    if (!pw) { $("#azmeld").innerHTML = `<div class="meldung fehler">Bitte Passwort eingeben.</div>`; return; }
+    laden("Login wird verschlüsselt gespeichert …");
     try { await geheimnis("AZUBI_USER", mail); await geheimnis("AZUBI_PASS", pw); }
     catch (e) {
       if (e.status === 403 || e.status === 404) { speichereToken(""); return schluessel(ALLE_REPOS_FEHLT); }
-      return fehlerKarte("Speichern ging nicht", "GitHub hat das Speichern abgelehnt. Probier es nochmal.", "Nochmal", () => azubiLogin());
+      return fehlerKarte("Speichern ging nicht", "GitHub hat das Speichern abgelehnt. Bitte erneut versuchen.", "Nochmal", () => azubiLogin());
     }
     leseZeiten();
   };
@@ -389,7 +388,7 @@ function azubiLogin(meldung) {
 /* ---------- 6. Zeiten aus dem Heft lesen ---------- */
 async function leseZeiten() {
   merke("lesen");
-  laden("Ich lese die letzten 8 Wochen aus deinem Berichtsheft …", "Das dauert 1 bis 2 Minuten. Lass diese Seite bitte offen.");
+  laden("Die letzten 8 Wochen werden aus dem Berichtsheft gelesen …", "Das dauert 1 bis 2 Minuten. Diese Seite bitte offen lassen.");
   const kennung = Math.random().toString(36).slice(2, 10);
   const startZeit = Date.now();
   try {
@@ -405,20 +404,20 @@ async function leseZeiten() {
         const runs = await gh(`/repos/${Z.login}/${Z.repo}/actions/workflows/einrichten.yml/runs?per_page=1`);
         const r = runs.workflow_runs[0];
         if (r && r.status === "completed" && r.conclusion !== "success" && new Date(r.created_at).getTime() > startZeit - 60000) {
-          return fehlerKarte("Lesen ging nicht", "Beim Lesen aus dem Azubiheft ist ein Fehler passiert. Probier es nochmal.", "Nochmal versuchen", leseZeiten);
+          return fehlerKarte("Lesen ging nicht", "Beim Lesen aus dem Azubiheft ist ein Fehler passiert. Bitte erneut versuchen.", "Nochmal versuchen", leseZeiten);
         }
       }
     }
-    fehlerKarte("Das dauert zu lange", "GitHub ist gerade langsam. Probier es in ein paar Minuten nochmal.", "Nochmal versuchen", leseZeiten);
+    fehlerKarte("Das dauert zu lange", "GitHub ist gerade langsam. Bitte in ein paar Minuten erneut versuchen.", "Nochmal versuchen", leseZeiten);
   } catch (e) {
     console.error(e);
     if (e.status === 403 || e.status === 404) { speichereToken(""); return schluessel(ALLE_REPOS_FEHLT); }
-    fehlerKarte("Da ging etwas schief", "GitHub hat einen Fehler gemeldet. Probier es nochmal.", "Nochmal versuchen", leseZeiten);
+    fehlerKarte("Da ging etwas schief", "GitHub hat einen Fehler gemeldet. Bitte erneut versuchen.", "Nochmal versuchen", leseZeiten);
   }
 }
 function zeitenErgebnis(v) {
   if (!v.ok) {
-    if (v.fehler === "login") return azubiLogin("Azubiheft sagt: <strong>E-Mail oder Passwort sind falsch.</strong> Prüfe beides und versuche es nochmal.");
+    if (v.fehler === "login") return azubiLogin("Azubiheft sagt: <strong>E-Mail oder Passwort sind falsch.</strong> Beides prüfen und erneut versuchen.");
     if (v.fehler === "nicht_unterstuetzt") return fehlerKarte("Geht leider nicht", esc(v.meldung), "Zurück zum Anfang", () => { sessionStorage.clear(); Z.token = ""; start(); });
     return fehlerKarte("Lesen ging nicht", esc(v.meldung || "Unbekannter Fehler."), "Nochmal versuchen", leseZeiten);
   }
@@ -453,16 +452,16 @@ function bearbeiten(e, ausHeft) {
         <button class="weg" aria-label="Block entfernen">×</button></div>`).join("")}
       <button class="zweit klein neu">+ Block</button></div>`;
   };
-  zeige(`<div class="karte"><h2>Deine Zeiten</h2>
-    <p>${ausHeft ? `Das habe ich in deinem Heft gefunden. <strong>Stimmt das?</strong> Du kannst alles ändern.`
-                 : `Hier kannst du alles ändern. Gespeichert wird erst, wenn du unten auf „Speichern“ tippst.`}</p>
+  zeige(`<div class="karte"><h2>Zeiten</h2>
+    <p>${ausHeft ? `Diese Zeiten stehen im Heft. Alles lässt sich hier ändern.`
+                 : `Gespeichert wird erst mit „Speichern“ ganz unten.`}</p>
     <p class="leise">Jeder Block wird ein eigener Eintrag im Heft, in dieser Reihenfolge.</p>
-    ${abw.length ? `<details><summary>${abw.length} Tag${abw.length > 1 ? "e" : ""} in deinem Heft waren anders (vielleicht vertippt?)</summary>
+    ${abw.length ? `<details><summary>${abw.length} Tag${abw.length > 1 ? "e" : ""} im Heft waren anders (vielleicht vertippt?)</summary>
       <ul class="leise">${abw.map((a) => `<li>${esc(a.tag)}, ${esc(a.datum.split("-").reverse().join("."))}: ${a.bloecke.map((b) => esc(b.art) + " " + esc(lesbar(b.dauer))).join(", ")}</li>`).join("")}</ul></details>` : ""}
     </div>
     <div class="karte tage" id="tage">${TAGE.map(tagHtml).join("")}</div>
     <div class="karte"><h3>Platzhalter</h3>
-      <p class="leise">Azubiheft erlaubt keine leeren Einträge. Darum steht das hier in jedem Block, bis du deinen Text schreibst.</p>
+      <p class="leise">Azubiheft erlaubt keine leeren Einträge. Darum steht das hier in jedem Block, bis der eigene Text eingetragen ist.</p>
       <input id="platz" type="text" maxlength="40" value="${esc(e.platzhalter)}">
       <h3 style="margin-top:18px">Bundesland</h3>
       <p class="leise">Für die Feiertage. An Feiertagen trägt die Automatik „Feiertag“ ein.</p>
@@ -505,16 +504,16 @@ function bearbeiten(e, ausHeft) {
   $("#speichern").onclick = async () => {
     const neu = lies();
     const fehler = [];
-    if (!neu.platzhalter) fehler.push("Der Platzhalter darf nicht leer sein. Nimm zum Beispiel „O“.");
-    if (!neu.bundesland) fehler.push("Bitte wähle dein Bundesland.");
-    TAGE.forEach((t) => neu.zeiten[t].forEach((b) => { if (minuten(b.dauer) === 0) fehler.push(`${t}: Ein Block hat 0 Minuten. Stell eine Zeit ein oder lösche ihn mit ×.`); }));
+    if (!neu.platzhalter) fehler.push("Der Platzhalter darf nicht leer sein. Zum Beispiel „O“.");
+    if (!neu.bundesland) fehler.push("Bitte Bundesland wählen.");
+    TAGE.forEach((t) => neu.zeiten[t].forEach((b) => { if (minuten(b.dauer) === 0) fehler.push(`${t}: Ein Block hat 0 Minuten. Zeit einstellen oder mit × löschen.`); }));
     if (!TAGE.some((t) => neu.zeiten[t].length)) fehler.push("Es ist an keinem Tag etwas eingestellt.");
     if (fehler.length) { $("#speichermeld").innerHTML = `<div class="meldung fehler">${fehler.map(esc).join("<br>")}</div>`; return; }
     await speichereEinst(neu, Z.modus === "neu" ? "Einstellungen angelegt" : "Einstellungen geändert");
   };
 }
 async function speichereEinst(neu, nachricht) {
-  laden("Ich speichere …");
+  laden("Wird gespeichert …");
   try {
     const aktuell = await datei("einstellungen.json");
     const sha = await schreibe("einstellungen.json", JSON.stringify(neu, null, 2) + "\n", aktuell && aktuell.sha, nachricht);
@@ -525,13 +524,13 @@ async function speichereEinst(neu, nachricht) {
   } catch (e) {
     console.error(e);
     if (e.status === 403 || e.status === 404) { speichereToken(""); return schluessel(ALLE_REPOS_FEHLT); }
-    fehlerKarte("Speichern ging nicht", "GitHub hat das Speichern abgelehnt. Probier es nochmal.", "Nochmal", () => bearbeiten(neu));
+    fehlerKarte("Speichern ging nicht", "GitHub hat das Speichern abgelehnt. Bitte erneut versuchen.", "Nochmal", () => bearbeiten(neu));
   }
 }
 
 /* ---------- 8. Erster Lauf ---------- */
 async function warteAufLauf(sha, erst) {
-  laden("Ich trage diese Woche jetzt einmal ein …", "Das dauert etwa 1 Minute. Lass diese Seite bitte offen.");
+  laden("Diese Woche wird jetzt einmal eingetragen …", "Das dauert etwa 1 Minute. Diese Seite bitte offen lassen.");
   const bis = Date.now() + 5 * 60 * 1000;
   let lauf = null;
   try {
@@ -546,20 +545,20 @@ async function warteAufLauf(sha, erst) {
   const meldung = ok
     ? `<div class="meldung gut"><strong>Läuft!</strong> Diese Woche ist eingetragen, soweit Azubiheft es erlaubt.</div>`
     : lauf && lauf.status === "completed"
-      ? `<div class="meldung fehler">Beim Eintragen gab es einen Fehler. Prüfe unter „Azubiheft-Login ändern“, ob E-Mail und Passwort stimmen.</div>`
-      : `<div class="meldung info">Gespeichert. Der Test läuft noch. Schau später ins Azubiheft.</div>`;
+      ? `<div class="meldung fehler">Beim Eintragen gab es einen Fehler. Unter „Azubiheft-Login ändern“ E-Mail und Passwort prüfen.</div>`
+      : `<div class="meldung info">Gespeichert. Der Test läuft noch. Später im Azubiheft nachsehen.</div>`;
   if (!erst) return uebersicht(meldung);
   merke("fertig");
   zeige(`<div class="karte"><h2>${ok ? "Fertig, es läuft!" : "Fast fertig"}</h2>${meldung}
     <h3 style="margin-top:18px">So geht es ab jetzt</h3>
     <ol class="anleitung">
-      <li>Jeden Werktag trägt die Automatik deine Zeiten ein. In jedem Block steht „${esc(Z.einst.platzhalter)}“.</li>
-      <li>Du ersetzt „${esc(Z.einst.platzhalter)}“ in der Azubiheft-App durch das, was du gemacht hast.</li>
-      <li>Was du selbst geschrieben hast, wird nie überschrieben.</li>
-      <li>Zur Freigabe an den Ausbilder schickst du es weiter selbst. Schau vorher, ob noch irgendwo „${esc(Z.einst.platzhalter)}“ steht.</li>
-      <li>Willst du etwas ändern oder abschalten, öffne einfach wieder <strong>diesen Link</strong>.</li>
+      <li>Jeden Werktag werden die Zeiten eingetragen. In jedem Block steht „${esc(Z.einst.platzhalter)}“.</li>
+      <li>„${esc(Z.einst.platzhalter)}“ in der Azubiheft-App durch den eigenen Text ersetzen.</li>
+      <li>Selbst geschriebener Text wird nie überschrieben.</li>
+      <li>Die Freigabe an den Ausbilder bleibt Handarbeit. Vorher prüfen, ob noch irgendwo „${esc(Z.einst.platzhalter)}“ steht.</li>
+      <li>Zum Ändern oder Abschalten einfach wieder <strong>diesen Link</strong> öffnen.</li>
     </ol>
-    <p class="leise">Tipp: Speichere dir diese Seite als Lesezeichen.</p>
+    <p class="leise">Tipp: Diese Seite als Lesezeichen speichern.</p>
     <button class="zweit" id="ueb">Zu den Einstellungen</button></div>`, 5);
   $("#ueb").onclick = () => uebersicht();
 }
@@ -583,12 +582,12 @@ async function uebersicht(meldung) {
        Letzter Lauf: ${new Date(lauf.updated_at).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} Uhr,
        ${lauf.conclusion === "success" ? "alles gut" : "mit Fehler"}`
     : `<span class="punkt" style="background:#aaa"></span>Noch kein Lauf`;
-  zeige(`<div class="karte"><h2>Deine Automatik</h2>
+  zeige(`<div class="karte"><h2>Automatik</h2>
     ${meldung || ""}
     <div class="schalter" style="margin-top:8px"><div><strong>${an ? "Eingeschaltet" : "Ausgeschaltet"}</strong>
       <div class="leise">${an ? "Trägt Mo–Fr automatisch ein" : "Trägt nichts mehr ein"}</div></div></div>
     <p class="leise" style="margin-top:10px">${laufText}</p>
-    ${lauf && lauf.conclusion !== "success" && an ? `<div class="meldung fehler">Der letzte Lauf hatte einen Fehler. Hast du dein Azubiheft-Passwort geändert? Dann tippe unten auf „Azubiheft-Login ändern“.</div>` : ""}
+    ${lauf && lauf.conclusion !== "success" && an ? `<div class="meldung fehler">Der letzte Lauf hatte einen Fehler. Wurde das Azubiheft-Passwort geändert? Dann unten „Azubiheft-Login ändern“ antippen.</div>` : ""}
     </div>
     <div class="karte"><h3>Zeiten</h3><ul class="leise" style="padding-left:20px;margin:0 0 6px">${tageText}</ul>
       <p class="leise">Platzhalter: „${esc(e.platzhalter)}“<br>Bundesland: ${esc((LAENDER.find((l) => l[0] === e.bundesland) || ["", "?"])[1])}</p>
@@ -602,13 +601,13 @@ async function uebersicht(meldung) {
   $("#neulesen").onclick = leseZeiten;
   $("#login").onclick = () => azubiLogin();
   $("#jetzt").onclick = async () => {
-    laden("Ich starte das Eintragen …");
+    laden("Eintragen wird gestartet …");
     try { await starteAblauf("berichtsheft.yml"); uebersicht(`<div class="meldung gut">Gestartet. In etwa 1 Minute steht es im Azubiheft.</div>`); }
-    catch (er) { uebersicht(`<div class="meldung fehler">Starten ging nicht. Probier es nochmal.</div>`); }
+    catch (er) { uebersicht(`<div class="meldung fehler">Starten ging nicht. Bitte erneut versuchen.</div>`); }
   };
   $("#schalt").onclick = async () => {
-    if (an && !confirm("Automatik wirklich ausschalten? Es wird dann nichts mehr eingetragen. Du kannst sie hier jederzeit wieder einschalten.")) return;
-    laden(an ? "Ich schalte aus …" : "Ich schalte ein …");
+    if (an && !confirm("Automatik wirklich ausschalten? Es wird dann nichts mehr eingetragen. Sie lässt sich hier jederzeit wieder einschalten.")) return;
+    laden(an ? "Wird ausgeschaltet …" : "Wird eingeschaltet …");
     try {
       await gh(`/repos/${Z.login}/${Z.repo}/actions/workflows/berichtsheft.yml/${an ? "disable" : "enable"}`, { method: "PUT" });
       const neu = { ...e, aktiv: !an };
@@ -619,7 +618,7 @@ async function uebersicht(meldung) {
     } catch (er) {
       console.error(er);
       if (er.status === 403 || er.status === 404) { speichereToken(""); return schluessel(ALLE_REPOS_FEHLT); }
-      uebersicht(`<div class="meldung fehler">Das ging nicht. Probier es nochmal.</div>`);
+      uebersicht(`<div class="meldung fehler">Das ging nicht. Bitte erneut versuchen.</div>`);
     }
   };
 }
